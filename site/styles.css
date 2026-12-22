@@ -1,0 +1,46 @@
+@font-face { font-family: Limelight; src: url(vendor/limelight.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; src: url(vendor/figtree.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Figtree; src: url(vendor/figtree-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root { --noche: #140824; --terciopelo: #b0123f; --oro: #f2c46d; --marfil: #fff4de; --hechizo: #5ee6d0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--noche); }
+body { font-family: Figtree, system-ui, sans-serif; color: var(--marfil); user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+
+#escena { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+#ui {
+  position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+  align-items: center; text-align: center; pointer-events: none;
+  padding: max(52px, env(safe-area-inset-top)) 20px max(18px, env(safe-area-inset-bottom));
+}
+h1 { font: 400 clamp(2rem, 8vw, 3.6rem)/1.1 Limelight, serif; color: var(--oro); text-shadow: 0 0 24px #f2c46d66, 0 3px 0 #5b2a12; }
+#texto { margin: 10px auto 0; max-width: 34ch; font-size: clamp(1rem, 4vw, 1.2rem); line-height: 1.45; text-shadow: 0 1px 8px #000, 0 0 3px #000; }
+header { transition: opacity .35s; }
+footer { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#progreso { font-size: .95rem; min-height: 1.3em; text-shadow: 0 1px 6px #000; }
+
+button { font: 700 1.05rem Figtree, system-ui, sans-serif; cursor: pointer; pointer-events: auto; }
+button:focus-visible { outline: 3px solid var(--hechizo); outline-offset: 3px; }
+#principal {
+  color: #2a0d12; background: var(--oro); border: 0; border-radius: 40px; padding: 15px 32px;
+  box-shadow: 0 5px 0 #9a6a24, 0 0 30px #f2c46d55; transition: transform .12s, box-shadow .12s;
+}
+#principal:active { transform: translateY(4px); box-shadow: 0 1px 0 #9a6a24, 0 0 30px #f2c46d55; }
+#sonido {
+  position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; font-size: .8rem; font-weight: 400;
+  background: #14082499; color: var(--marfil); border: 1px solid #f2c46d66; border-radius: 20px; padding: 6px 12px;
+}
+#marcador {
+  position: fixed; left: 14px; top: max(14px, env(safe-area-inset-top)); display: flex; gap: 16px;
+  font-weight: 700; color: var(--hechizo);
+}
+.jugando header { opacity: 0; }
+#botones { display: flex; gap: 14px; }
+#botones button:disabled { opacity: .35; cursor: default; }
+#crono {
+  width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; font: 400 1.6rem Limelight, serif; color: var(--oro);
+  background: radial-gradient(closest-side, var(--noche) 80%, transparent 82%), conic-gradient(var(--oro) var(--resto, 100%), #f2c46d22 0);
+}
+#secundario { color: var(--marfil); background: #14082499; border: 2px solid var(--oro); border-radius: 40px; padding: 13px 32px; }

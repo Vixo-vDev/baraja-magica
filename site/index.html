@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140824">
+<title>La baraja mágica</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='7' y='3' width='18' height='26' rx='3' fill='%23f2c46d'/><path d='M16 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' fill='%23140824'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="escena" aria-hidden="true"></canvas>
+<main id="ui">
+  <header aria-live="polite">
+    <h1 id="titulo">La baraja mágica</h1>
+    <p id="texto">Barajando…</p>
+  </header>
+  <div id="marcador" hidden><span id="vidas"></span><span id="bajas"></span></div>
+  <footer>
+    <div id="crono" role="timer" hidden></div>
+    <div id="botones">
+      <button id="principal" hidden></button>
+      <button id="secundario" hidden></button>
+    </div>
+    <p id="progreso"></p>
+  </footer>
+</main>
+<button id="sonido" aria-pressed="true">Sonido: sí</button>
+<noscript><p style="color:#fff;padding:2rem">Activa JavaScript para abrir la baraja.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
